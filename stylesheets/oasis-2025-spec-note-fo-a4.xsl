@@ -42,6 +42,10 @@
 
 <xsl:param name="section.autolabel" select="'1'"/>
 <xsl:param name="section.label.includes.component.label" select="1"/>
+
+<!--callout markers as text because the DocBook callout graphics are not
+    distributed alongside the published documents-->
+<xsl:param name="callout.graphics" select="0"/>
 <xsl:param name="title.margin.left" select="'0pt'"/>
 <xsl:param name="paper.type" select="'A4'"/>
 <xsl:param name="body.start.indent" select="'0pt'"/>
@@ -854,7 +858,7 @@
       <!-- no output -->
     </xsl:when>
     <xsl:otherwise>
-  <fo:table width="100%">
+  <fo:table width="100%" table-layout="fixed">
     <fo:table-column column-width="proportional-column-width(29)"/>
     <fo:table-column column-width="proportional-column-width(21)"/>
     <fo:table-column column-width="proportional-column-width(21)"/>

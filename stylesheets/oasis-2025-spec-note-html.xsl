@@ -68,6 +68,10 @@ iVBORw0KGgoAAAANSUhEUgAAA+gAAADICAYAAAB758tPAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFn
 
 <xsl:param name="generate.component.toc" select="'1'"/>
 
+<!--callout markers as text because the DocBook callout graphics are not
+    distributed alongside the published documents-->
+<xsl:param name="callout.graphics" select="0"/>
+
 <xsl:param name="method" select="'html'"/>
 <xsl:param name="indent" select="'no'"/>
 <xsl:param name="encoding" select="'UTF-8'"/>

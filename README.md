@@ -34,6 +34,81 @@ Note also that this stylesheet library does not include ISO Directives Part 2 la
 
 Please see the section below regarding the online SaaS publishing service for comments regarding PDF production.
 
+The [publish.sh](https://github.com/oasis-editorial-resources/docbook-templates/blob/master/publish.sh) script in the templates repository runs validation and these stylesheets using only the tools in this repository (Java is required).
+
+## OASIS markup conventions
+
+The stylesheets give the following uses of DocBook markup an OASIS meaning. The DTD does not check them, so confirm visually that the rendered results are complete.
+
+### Title page metadata
+
+| Markup | Meaning |
+|---|---|
+| `<article status="…">` | the stage heading under the title; a `/` breaks it over lines |
+| `articleinfo/productname`, `productnumber` | joined with a hyphen for the footer |
+| `releaseinfo role="track"` | footer text, e.g. "Standards Track Work Product" |
+| `releaseinfo role="OASIS-specification-this"` | a URI under "This stage" |
+| `releaseinfo role="OASIS-specification-previous"` | a URI under "Previous stage" (shown as "N/A" when there is none) |
+| `releaseinfo role="OASIS-specification-latest"` | a URI under "Latest stage" |
+| role suffix `-authoritative` | appends "(Authoritative)" to the entry |
+| role suffix `-draft` | renders the content as text, not as a link |
+| `releaseinfo role="committee"` | the Technical Committee |
+| `releaseinfo role="oasis-id"` | the OASIS identifier |
+| `releaseinfo role="subject-keywords"` | subject keywords |
+| `releaseinfo role="topic"` | the OASIS conceptual model topic area |
+| `authorgroup/othercredit` (no role) | a chair |
+| `authorgroup/othercredit role="secretary"` | a secretary |
+| `authorgroup/editor`, `authorgroup/author` | editors, authors |
+| `legalnotice role="citation"`, `"related"`, `"additional"`, `"namespaces"`, `"notices"` | the citation format, related work, additional artifacts, declared namespaces, and notices sections |
+
+In the 2025 layout, `legalnotice role="status"` is not rendered; put the document status in an annex as the templates do.
+
+### Body content
+
+| Markup | Meaning |
+|---|---|
+| `condition="…"` | content whose `condition=` attribute is present but does not contain the case-sensitive string `oasis` is not rendered (for example `condition="isosts"` for ISO-only content) |
+| `role="normative"`, `"non-normative"`, `"informative"` on a section or appendix | appends "(Normative)", "(Non-Normative)", or "(Informative)" to the title |
+| `role="iso-normative"`, `"iso-informative"` | prefixes "(normative)" or "(informative)" |
+| `<phrase role="keyword">` | text rendered in upper case (for BCP 14 key words) |
+| `<table role="font-size-90%">`, `<programlisting role="font-size-80%">` | font size of the cell or listing text |
+| `<?lb?>` | line break |
+| `<?pb?>` | page break (PDF only) |
+| `<para><revhistory>…` | a revision history table in the body |
+
+### MathML
+
+To use MathML, redefine the equation content models in the internal DTD subset and include the MathML DTD, as the templates do:
+
+```
+<!ENTITY % MATHML.prefixed "INCLUDE">
+<!ENTITY % MATHML.prefix "mml">
+<!ENTITY % equation.content "(alt?, (graphic+|mediaobject+|mml:math))">
+<!ENTITY % inlineequation.content
+                "(alt?, (inlinegraphic+|inlinemediaobject+|mml:math))">
+<!ENTITY % mathml PUBLIC "-//W3C//DTD MathML 2.0//EN"
+           "http://www.w3.org/Math/DTD/mathml2/mathml2.dtd">
+%mathml;
+```
+
+HTML output includes MathJax for browsers without native MathML. PDF output requires an XSL-FO engine that supports MathML.
+
+### Writing rules
+
+The optional writing rules ([oasis-spec-note.sch](oasis-spec-note.sch), implemented in [oasis-spec-note.xsl](oasis-spec-note.xsl)) check that:
+
+* a section or appendix with subsections contains no other content ("hanging" content)
+* paragraphs have no leading white space, are not empty, and contain no lists or block quotations
+* `<ulink>` content equals its `url=` value, unless `conformance="skip"` is present
+* text contains no byte order mark character
+* every bibliographic entry has an identifier and is cross-referenced, unless `conformance="skip"` is present
+
+Additional style rules are engaged by name tokens in the `conformance=` attribute of `<article>`, e.g. `<article conformance="quotes eBuzzwords ids">`:
+
+* `eBuzzwords`: a word such as "eCommerce" must be marked `<phrase lang="none">` so as not to interfere with spell checking
+* `ids`: every section, appendix, table and figure has an `id=` derived from its title (upper case, word characters and digits only, spaces and slashes as hyphens) prefixed with `S-`, `A-`, `T-` or `F-`, unless `conformance="skip"` is present
+* `quotes`: ASCII quotation marks in non-literal text are flagged in favour of typographic quotation marks
+
 ## Maintainers
 
 This repository is maintained by Kees Duvekot (kduvekot), SiPiCo, [kees@sipico.com](mailto:kees@sipico.com) and G. Ken Holman (gkholman), Crane Softwrights Ltd., [gkholman@CraneSoftwrights.com](gkholman@CraneSoftwrights.com).
