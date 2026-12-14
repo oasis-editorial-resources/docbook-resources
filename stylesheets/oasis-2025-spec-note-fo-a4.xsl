@@ -46,6 +46,11 @@
 <!--callout markers as text because the DocBook callout graphics are not
     distributed alongside the published documents-->
 <xsl:param name="callout.graphics" select="0"/>
+
+<!--the image for PDF output is the imageobject with role="pdf"; failing
+    that, DocBook's own role="fo" (as the ISO STS conversion also accepts),
+    and failing that, the first imageobject-->
+<xsl:param name="preferred.mediaobject.role" select="'pdf'"/>
 <xsl:param name="title.margin.left" select="'0pt'"/>
 <xsl:param name="paper.type" select="'A4'"/>
 <xsl:param name="body.start.indent" select="'0pt'"/>
